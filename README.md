@@ -11,6 +11,8 @@ python3 -m http.server 8000
 # 打开 http://localhost:8000
 ```
 
+单文件离线版：`standalone.html` —— 样式、脚本和图片全部内嵌，双击即可打开，无需本地服务。
+
 ## 部署到 Cloudflare Pages（推荐，长期地址）
 
 线上地址：**https://port4-site.pages.dev**
@@ -49,6 +51,7 @@ https://guleekangel.github.io/port4/
 
 ```
 index.html      页面结构
+standalone.html 单文件离线版（样式/脚本/图片内嵌）
 styles.css      样式
 app.js          滚动动效、导航、作品灯箱等交互
 assets/images/  作品图片（10 张）
