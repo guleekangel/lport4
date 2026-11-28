@@ -11,7 +11,7 @@ python3 -m http.server 8000
 # 打开 http://localhost:8000
 ```
 
-`index.html` 即资料库中的「单文件完整版」：样式、脚本和图片全部内嵌，双击即可打开，无需本地服务。`styles.css` / `app.js` / `assets/` 保留为可编辑源文件。
+`index.html` 即资料库中的「单文件完整版」：样式、脚本和图片全部内嵌，双击即可打开，无需本地服务。资料库「② 可编辑源文件」完整镜像在 `source/` 目录，每一次资料库更新都会全量覆盖同步。
 
 ## 部署到 Cloudflare Pages（推荐，长期地址）
 
@@ -50,12 +50,16 @@ https://guleekangel.github.io/lport4/
 ## 结构
 
 ```
-index.html      单文件完整版（样式/脚本/图片内嵌）
-styles.css      可编辑源文件：样式
-app.js          可编辑源文件：滚动动效、导航、作品灯箱等交互
-assets/images/  可编辑源文件：作品图片（10 张）
-build.js        生成 dist/（只拷站点需要的文件）
-wrangler.toml   Cloudflare Pages 项目配置
+index.html          单文件完整版（部署用；样式/脚本/图片内嵌）
+app.js              站点脚本（源文件副本）
+styles.css          站点样式（源文件副本）
+assets/images/      站点图片（源文件副本，10 张）
+source/             资料库「② 可编辑源文件」完整镜像
+  index.html          可编辑页面结构
+  app.js / styles.css 可编辑脚本与样式
+  assets/images/      10 张 WebP 原图
+build.js            生成 dist/（只拷站点需要的文件）
+wrangler.toml       Cloudflare Pages 项目配置
 ```
 
 单文件完整版不加载外部字体，断网时回退到系统字体，显示不受影响。
